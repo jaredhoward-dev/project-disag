@@ -232,10 +232,10 @@
 	<figure class="diagram">
 		<svg viewBox="0 0 760 200" role="img" aria-labelledby="flow-title flow-desc">
 			<title id="flow-title">Request flow</title>
-			<desc id="flow-desc"
-				>The browser uploads inputs to S3, asks the API to run the job, the Lambda reads the inputs,
-				runs the Python tool, writes outputs back to S3, and the browser downloads them.</desc
-			>
+			<desc id="flow-desc">
+				The browser uploads inputs to S3, asks the API to run the job, the Lambda reads the inputs,
+				runs the Python tool, writes outputs back to S3, and the browser downloads them.
+			</desc>
 
 			<!-- nodes -->
 			<g class="node">
@@ -340,9 +340,9 @@
 	</p>
 
 	<p>
-		Here's the first 10 days of the worked example from the docs: a generated <strong
-			>June volume of {genMonthly.toFixed(1)} Mm³</strong
-		>
+		Here's the first 10 days of the worked example from the docs: a generated <strong>
+			June volume of {genMonthly.toFixed(1)} Mm³
+		</strong>
 		borrowing the shape of an observed June (whose 30 days sum to {obsSumFull} m³/s). The left bars are
 		the borrowed shape; the right bars are the same pattern rescaled to hit the target volume.
 	</p>
@@ -366,16 +366,16 @@
 			</div>
 
 			<div class="twin-arrow" aria-hidden="true">
-				<svg viewBox="0 0 40 24"
-					><path
+				<svg viewBox="0 0 40 24">
+					<path
 						d="M2 12h32M28 6l8 6-8 6"
 						fill="none"
 						stroke="var(--accent)"
 						stroke-width="2.4"
 						stroke-linecap="round"
 						stroke-linejoin="round"
-					/></svg
-				>
+					/>
+				</svg>
 				<span>rescale</span>
 			</div>
 
@@ -398,11 +398,11 @@
 		<figcaption>
 			Same silhouette, different vertical scale — the relative day-to-day variation is preserved
 			while the absolute level is pinned to your monthly volume. Day 1 works out to
-			<code
-				>{genMonthly} × ({dayShape[0].obs} / {obsSumFull}) × 11.574 ≈ {scaled(
+			<code>
+				{genMonthly} × ({dayShape[0].obs} / {obsSumFull}) × 11.574 ≈ {scaled(
 					dayShape[0].obs
-				).toFixed(3)} m³/s</code
-			>.
+				).toFixed(3)} m³/s
+			</code>.
 		</figcaption>
 	</figure>
 
@@ -410,8 +410,9 @@
 		<summary>See the first 10 days as numbers</summary>
 		<table class="data-table">
 			<thead>
-				<tr><th>Day</th><th>Observed (m³/s)</th><th>Share of Σ</th><th>Disaggregated (m³/s)</th></tr
-				>
+				<tr>
+					<th>Day</th><th>Observed (m³/s)</th><th>Share of Σ</th><th>Disaggregated (m³/s)</th>
+				</tr>
 			</thead>
 			<tbody>
 				{#each dayShape as row (row.d)}
@@ -563,10 +564,10 @@
 	<figure class="diagram">
 		<svg viewBox="0 0 560 280" class="fdc" role="img" aria-labelledby="fdc-title fdc-desc">
 			<title id="fdc-title">A flow-duration curve for January</title>
-			<desc id="fdc-desc"
-				>Flow falls steeply as exceedance percentage rises: every January exceeds 0.29 Mm³, the
-				median is about 2.7, and only a few percent of years exceed 3.8.</desc
-			>
+			<desc id="fdc-desc">
+				Flow falls steeply as exceedance percentage rises: every January exceeds 0.29 Mm³, the
+				median is about 2.7, and only a few percent of years exceed 3.8.
+			</desc>
 			<!-- axes -->
 			<line x1="60" y1="20" x2="60" y2="230" class="axis" />
 			<line x1="60" y1="230" x2="520" y2="230" class="axis" />
@@ -645,14 +646,14 @@
 			</p>
 			<div class="fixed-demo" aria-hidden="true">
 				<div class="fw-row good">
-					<span class="cell"> 5.498</span><span class="cell"> 5.437</span><span class="cell"
-						>-99.990</span
-					><span class="cell">-99.990</span>
+					<span class="cell"> 5.498</span><span class="cell"> 5.437</span><span class="cell">
+						-99.990
+					</span><span class="cell">-99.990</span>
 				</div>
-				<span class="fw-note good-note"
-					>✓ read as four 7-char columns →
-					<code>5.498, 5.437, −99.99, −99.99</code></span
-				>
+				<span class="fw-note good-note">
+					✓ read as four 7-char columns →
+					<code>5.498, 5.437, −99.99, −99.99</code>
+				</span>
 				<div class="fw-row bad"><span class="cell-bad">-99.990-99.990</span></div>
 				<span class="fw-note bad-note">✗ <code>.split()</code> sees one token and chokes</span>
 			</div>
