@@ -17,7 +17,7 @@
 	</nav>
 	<h1 class="doc-title">{doc.title}</h1>
 	<!-- doc.html is built at prerender time from the repo's own trusted
-	     docs/*.md files (see $lib/server/docs.ts) — no user input flows here. -->
+	     docs/*.md files (see #lib/server/docs.ts) — no user input flows here. -->
 	<div class="prose">
 		{@html doc.html}
 	</div>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { downloadRunArchive } from '$lib/api';
+	import { downloadRunArchive } from '#lib/api.ts';
 
 	interface Props {
 		runId: string;

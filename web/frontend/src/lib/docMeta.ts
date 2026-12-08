@@ -1,7 +1,7 @@
 // Canonical order, nav labels, and one-line blurbs for the docs section.
 // Client-safe (plain strings, no markdown) so both the docs layout's side
 // panel and the overview's "Go deeper" grid can import it directly; the
-// build-time renderer in $lib/server/docs.ts reuses this list for slug order
+// build-time renderer in #lib/server/docs.ts reuses this list for slug order
 // so the three never drift. Adding a doc here (plus its docs/<slug>.md and a
 // raw import in docs.ts) is all it takes to surface a new page everywhere.
 

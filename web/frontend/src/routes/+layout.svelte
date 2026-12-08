@@ -1,6 +1,6 @@
 <script lang="ts">
 	import '../app.css';
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 
 	let { children } = $props();
 
@@ -41,8 +41,8 @@
 		{#each nav as item (item.href)}
 			<a
 				href={item.href}
-				class:active={$page.url.pathname === item.href ||
-					(item.href !== '/' && $page.url.pathname.startsWith(item.href))}
+				class:active={page.url.pathname === item.href ||
+					(item.href !== '/' && page.url.pathname.startsWith(item.href))}
 				data-testid={`nav-${item.href === '/' ? 'home' : item.href.slice(1)}`}
 			>
 				{item.label}

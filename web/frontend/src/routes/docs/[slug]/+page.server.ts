@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { docSlugs, getDoc } from '$lib/server/docs';
+import { docSlugs, getDoc } from '#lib/server/docs.ts';
 import type { EntryGenerator, PageServerLoad } from './$types';
 
 // Prerendered at build time — the markdown is converted once and shipped as

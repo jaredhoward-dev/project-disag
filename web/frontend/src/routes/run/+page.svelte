@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { page } from '$app/state';
-	import { requestUpload, putToS3, runConvert, runDisag, runExceed } from '$lib/api';
-	import { isSvgOutput, outputLabel } from '$lib/format';
-	import DownloadAllButton from '$lib/DownloadAllButton.svelte';
-	import type { DisagMethod, RunResult, SeasonGroup, Tool } from '$lib/types';
-	import FileDrop from '$lib/FileDrop.svelte';
+	import { requestUpload, putToS3, runConvert, runDisag, runExceed } from '#lib/api.ts';
+	import { isSvgOutput, outputLabel } from '#lib/format.ts';
+	import DownloadAllButton from '#lib/DownloadAllButton.svelte';
+	import type { DisagMethod, RunResult, SeasonGroup, Tool } from '#lib/types.ts';
+	import FileDrop from '#lib/FileDrop.svelte';
 
 	const MONTH_ABBR = [
 		'Jan',

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { DOC_PAGES, type DocPage } from '$lib/docMeta';
+	import { DOC_PAGES, type DocPage } from '#lib/docMeta.ts';
 
 	let { children } = $props();
 
