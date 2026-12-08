@@ -1,11 +1,11 @@
-// Build-time docs renderer. Lives under $lib/server so `marked` and the
+// Build-time docs renderer. Lives under #lib/server so `marked` and the
 // raw markdown only ever run during prerender — none of this reaches the
 // client bundle. The repo's docs/*.md files are imported as raw strings
 // (the paths climb out of web/frontend to the repo root) and turned into
 // HTML once, at module load. Consumed by routes/docs/[slug]/+page.server.ts.
 
 import { marked } from 'marked';
-// Relative rather than `$lib/docMeta` so this module also loads under
+// Relative rather than `#lib/docMeta.ts` so this module also loads under
 // Vitest (see docs.test.ts), whose config doesn't set up the alias.
 import { DOC_PAGES } from '../docMeta';
 

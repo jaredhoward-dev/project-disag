@@ -3,7 +3,7 @@
 	// visual explainer of what the toolkit does and how a run flows through
 	// the system. Each section has an id so the on-page contents can deep-link.
 
-	import { DOC_PAGES } from '$lib/docMeta';
+	import { DOC_PAGES } from '#lib/docMeta.ts';
 
 	type TocItem = { id: string; label: string };
 

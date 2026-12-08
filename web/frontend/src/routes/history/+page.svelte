@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { listRuns } from '$lib/api';
-	import { fmtDateTime } from '$lib/format';
-	import type { RunSummary } from '$lib/types';
+	import { listRuns } from '#lib/api.ts';
+	import { fmtDateTime } from '#lib/format.ts';
+	import type { RunSummary } from '#lib/types.ts';
 
 	let runs = $state<RunSummary[]>([]);
 	let loading = $state(true);

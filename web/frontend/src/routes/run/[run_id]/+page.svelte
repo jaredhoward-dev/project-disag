@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { page } from '$app/stores';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import { getRun } from '$lib/api';
-	import { fmtDateTime, isSvgOutput, outputLabel } from '$lib/format';
-	import DownloadAllButton from '$lib/DownloadAllButton.svelte';
-	import type { RunResult } from '$lib/types';
+	import { getRun } from '#lib/api.ts';
+	import { fmtDateTime, isSvgOutput, outputLabel } from '#lib/format.ts';
+	import DownloadAllButton from '#lib/DownloadAllButton.svelte';
+	import type { RunResult } from '#lib/types.ts';
 
 	let result = $state<RunResult | null>(null);
 	let loading = $state(true);
 	let error = $state<string | null>(null);
 
-	const runId = $page.params.run_id as string;
+	const runId = page.params.run_id as string;
 
 	async function load() {
 		loading = true;

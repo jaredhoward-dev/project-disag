@@ -6,11 +6,12 @@ packages:
 # knows why the pin exists.
 overrides:
   # GHSA-pxg6-pf52-xh8x — cookie@<0.7 accepts OOB chars in name/path/domain.
-  # SvelteKit 2.60.x still declares cookie ^0.6.0; the override forces the
-  # 1.x line (API-compatible for SvelteKit's usage; verified 2026-05).
-  # Tightened from `>=0.7.0` to lock the major and avoid an unreviewed
-  # 2.x landing transitively.
-  cookie: '^1.1.1'
+  # SvelteKit 2.x declared cookie ^0.6.0, so this used to force the 1.x
+  # line for everything. SvelteKit 3 declares cookie ^2.0.1 itself (and
+  # uses the 2.x API), so the override now only matches a vulnerable
+  # range: it is a guard against a future dependency reintroducing
+  # cookie <0.7, and leaves SvelteKit's own 2.x alone.
+  cookie@<0.7.0: '>=0.7.0'
   # undici is dev-only here (vitest → jsdom) and has shipped two CVE
   # clusters: seven advisories patched in 7.28.0, then GHSA-4cwx-7wf7-3272,
   # GHSA-8xcm-r25x-g524, GHSA-jr45-8vmc-qm54, GHSA-m8rv-5g2x-5cg5 and

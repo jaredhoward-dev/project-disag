@@ -1,4 +1,6 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vite';
 
 // Dev proxy: forward /api/* to the local Lambda shim on :8000 so the
@@ -15,7 +17,22 @@ import { defineConfig } from 'vite';
 // port 8765 (see web/frontend/playwright.config.ts). Same proxy shape
 // as the dev server, just pointed at the integration backend.
 export default defineConfig({
-	plugins: [sveltekit()],
+	plugins: [
+		// SvelteKit 3 takes its options here; svelte.config.js is gone.
+		sveltekit({
+			preprocess: vitePreprocess(),
+			// adapter-static + SPA fallback: ship to S3 + CloudFront, all
+			// routing happens client-side. No SSR — the backend is Lambda
+			// behind API Gateway, hit from the browser.
+			adapter: adapter({
+				pages: 'build',
+				assets: 'build',
+				fallback: 'index.html',
+				precompress: true,
+				strict: true
+			})
+		})
+	],
 	server: {
 		port: 5173,
 		// The docs pages import the repo's docs/*.md as `?raw` (see
