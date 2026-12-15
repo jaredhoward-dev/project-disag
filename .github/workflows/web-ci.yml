@@ -81,8 +81,8 @@ jobs:
           # Two entries here are not obviously "web" and both got added
           # after something broke main:
           #
-          #   pnpm-lock.yaml — a lockfile-only change (exactly what
-          #   dependabot-lockfile.yml commits) could reach main without the
+          #   pnpm-lock.yaml — a lockfile-only change (a hand re-lock or a
+          #   Dependabot transitive bump) could reach main without the
           #   frontend ever being built against it.
           #
           #   docs/ — the docs site imports the repo's markdown at BUILD
