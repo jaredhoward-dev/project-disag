@@ -35,12 +35,11 @@ Plus:
    - `package-ecosystem: "npm"` for `/` — the root `package.json` carries a real devDependency (`concurrently`, used by the `dev` orchestrator script), so Dependabot must cover the root too. Flag if root npm coverage is missing.
    - Flag any missing surface, any non-weekly schedule, or any ungrouped flood of related packages.
 
-3. **Lockfile-sync workflow.** Dependabot edits `web/frontend/package.json` but never touches the root `pnpm-lock.yaml`, which breaks `web-ci.yml`'s `pnpm install --frozen-lockfile`. If this repo runs a compensating `dependabot-lockfile.yml` workflow that regenerates the lockfile on Dependabot PRs and commits the result back, verify:
-   - The workflow file exists.
-   - It uses a fine-grained PAT (with `Contents: Write`), not `GITHUB_TOKEN` — GitHub blocks the latter from retriggering `pull_request` events.
-   - The PAT is scoped to this repo and has an expiry. If it's stale or revoked, dep PRs pile up unmerged.
+3. **Lockfile in Dependabot PRs.** `pnpm-lock.yaml` lives at the root and covers every workspace member, so the single npm entry at `/` bumps `web/frontend/package.json` and re-locks the root `pnpm-lock.yaml` in Dependabot's own commit; no lockfile-sync workflow is needed. Verify:
+   - `.github/dependabot.yml` has exactly one npm entry, at `/` (a second entry for `/web/frontend` opens duplicate PRs that edit `package.json` with no lockfile and fail `pnpm install --frozen-lockfile`).
+   - Recent Dependabot PRs that touch a `package.json` also change `pnpm-lock.yaml`: `gh pr list --author app/dependabot --state all --limit 10 --json number,files --jq '.[] | {number, files: [.files[].path]}'`.
 
-   If the workflow doesn't exist, surface as Medium — Dependabot PRs will fail CI until a human regenerates the lockfile by hand.
+   A Dependabot PR that edits a `package.json` without the lockfile is Medium: find the duplicate npm entry rather than adding a sync workflow.
 
 4. **GitHub Actions pinning.** Grep `.github/workflows/` for `uses: <action>@<ref>`.
    - Floating refs (`@main`, `@v6`) are supply-chain risks for actions that can be force-pushed by the publisher.
@@ -68,7 +67,7 @@ Plus:
 
 - **Critical** — known-exploited CVE in a runtime path (the production Lambda or the deployed frontend bundle), not just a dev-only transitive.
 - **High** — a CVE with a fix available; a deploy workflow using a floating action ref; Dependabot missing the npm workspace or the Terraform directory.
-- **Medium** — version drift with no CVE but the upgrade is overdue; loose override range; Node engines mismatch between repo and CI; missing `dependabot-lockfile.yml` if Dependabot PRs are currently failing CI.
+- **Medium** — version drift with no CVE but the upgrade is overdue; loose override range; Node engines mismatch between repo and CI; Dependabot PRs that edit a `package.json` without `pnpm-lock.yaml`.
 - **Low** — undocumented override, floating ref in a non-deploy workflow, dependabot grouping that could be tightened, SHA pin missing its `# vX.Y.Z` comment.
 
 For each finding: package + version + advisory link + the file to change + the upgrade command (or the override expression).

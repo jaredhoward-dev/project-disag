@@ -47,7 +47,7 @@ Find anything on the wrong side, and confirm the patterns are actually being hon
 7. **GitHub Actions workflow secrets.**
    - `.github/workflows/*.yml`: every `env:` value should be either a literal non-secret, `${{ secrets.X }}`, or `${{ vars.X }}`. A literal AWS key in any workflow → **Critical**.
    - Deploy steps must use OIDC (`aws-actions/configure-aws-credentials@<SHA> # v6+` with `role-to-assume:`), never `aws-access-key-id` / `aws-secret-access-key`. A long-lived AWS key reference anywhere → **Critical**.
-   - The `dependabot-lockfile.yml` PAT (`DEPENDABOT_LOCKFILE_PAT`) is stored in the **Dependabot** secrets store, not the Actions store (per the workflow's own header comment). Verify with `gh api repos/:owner/:repo/dependabot/secrets`.
+   - No workflow needs a Dependabot-store secret: the lockfile-sync workflow was dropped, so its credentials (`DEPENDABOT_LOCKFILE_PAT`, `LOCKFILE_SYNC_APP_CLIENT_ID`, `LOCKFILE_SYNC_APP_PRIVATE_KEY`) have no reader here. A secret listed by `gh api repos/:owner/:repo/dependabot/secrets` that no workflow reads is stale: flag it as Low so the owner can delete it.
    - Steps that touch a secret must not `echo` it or run with `set -x` in scope. Grep for `echo $\{` or `echo \"\$\{\{ secrets` patterns.
 
 8. **Public asset leak.**
