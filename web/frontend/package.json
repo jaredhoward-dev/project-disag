@@ -23,16 +23,16 @@
 		"e2e:all": "playwright test && PLAYWRIGHT_PROJECT=integration playwright test"
 	},
 	"devDependencies": {
-		"@playwright/test": "1.66.0",
+		"@playwright/test": "1.66.1",
 		"@sveltejs/adapter-static": "4.0.1",
-		"@sveltejs/kit": "3.5.2",
+		"@sveltejs/kit": "3.5.3",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
-		"jsdom": "^31.2.0",
-		"marked": "18.4.1",
+		"jsdom": "^31.3.0",
+		"marked": "18.4.2",
 		"prettier": "3.10.2",
 		"prettier-plugin-svelte": "4.2.0",
 		"svelte": "5.60.2",
-		"svelte-check": "4.7.9",
+		"svelte-check": "4.8.1",
 		"typescript": "6.0.3",
 		"vite": "8.4.2",
 		"vitest": "^5.1.2"
