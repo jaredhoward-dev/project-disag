@@ -31,10 +31,10 @@
 		"marked": "18.4.1",
 		"prettier": "3.10.2",
 		"prettier-plugin-svelte": "4.2.0",
-		"svelte": "5.60.2",
+		"svelte": "5.61.1",
 		"svelte-check": "4.7.9",
 		"typescript": "6.0.3",
-		"vite": "8.4.2",
+		"vite": "8.4.4",
 		"vitest": "^5.1.2"
 	},
 	"engines": {
